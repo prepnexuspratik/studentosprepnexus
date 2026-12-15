@@ -1,0 +1,6 @@
+{
+  "name": "STUDENT OS",
+  "description": "Your Personal Growth Dashboard — Study Smart, Build Habits, Understand Yourself, Improve Daily.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

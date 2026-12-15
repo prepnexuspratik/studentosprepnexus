@@ -1,0 +1,412 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile, targets, Pomodoro settings, and onboarding state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "gradeLevel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "dailyStudyTargetMinutes": { "type": "number" },
+        "pomodoroWorkMinutes": { "type": "number" },
+        "pomodoroBreakMinutes": { "type": "number" },
+        "pomodoroLongBreakMinutes": { "type": "number" },
+        "waterTargetGlasses": { "type": "number" },
+        "themePreference": { "type": "string", "enum": ["light", "dark"] },
+        "waterReminderEnabled": { "type": "boolean" },
+        "waterReminderIntervalMinutes": { "type": "number" },
+        "revisionReminderEnabled": { "type": "boolean" },
+        "dailyReminderTime": { "type": "string", "maxLength": 10 },
+        "onboarded": { "type": "boolean" },
+        "demoSeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "gradeLevel",
+        "dailyStudyTargetMinutes",
+        "pomodoroWorkMinutes",
+        "pomodoroBreakMinutes",
+        "pomodoroLongBreakMinutes",
+        "waterTargetGlasses",
+        "themePreference",
+        "waterReminderEnabled",
+        "waterReminderIntervalMinutes",
+        "revisionReminderEnabled",
+        "dailyReminderTime",
+        "onboarded",
+        "demoSeeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Customizable student habit definition with frequency and category.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "frequency": { "type": "string", "enum": ["daily", "weekly", "custom"] },
+        "selectedDays": { "type": "array" },
+        "archived": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "frequency",
+        "selectedDays",
+        "archived",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyRecord": {
+      "title": "DailyRecord",
+      "description": "Per-date record of habit statuses, wellbeing metrics, screen time, and daily reflection.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "completedHabitIds": { "type": "array" },
+        "partialHabitIds": { "type": "array" },
+        "missedHabitIds": { "type": "array" },
+        "sleepHours": { "type": "number" },
+        "bedtime": { "type": "string", "maxLength": 10 },
+        "wakeTime": { "type": "string", "maxLength": 10 },
+        "sleepQuality": { "type": "number" },
+        "physicalActivityMinutes": { "type": "number" },
+        "physicalActivityType": { "type": "string", "maxLength": 80 },
+        "breakMinutes": { "type": "number" },
+        "breakActivity": { "type": "string", "maxLength": 80 },
+        "waterGlasses": { "type": "number" },
+        "screenTimeMinutes": { "type": "number" },
+        "distractionNotes": { "type": "string", "maxLength": 500 },
+        "reflectionAccomplished": { "type": "string", "maxLength": 1000 },
+        "reflectionImprove": { "type": "string", "maxLength": 1000 },
+        "reflectionDistracted": { "type": "string", "maxLength": 1000 },
+        "reflectionLearned": { "type": "string", "maxLength": 1000 },
+        "reflectionTomorrowPriority": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "dateKey",
+        "completedHabitIds",
+        "partialHabitIds",
+        "missedHabitIds",
+        "sleepHours",
+        "bedtime",
+        "wakeTime",
+        "sleepQuality",
+        "physicalActivityMinutes",
+        "physicalActivityType",
+        "breakMinutes",
+        "breakActivity",
+        "waterGlasses",
+        "screenTimeMinutes",
+        "distractionNotes",
+        "reflectionAccomplished",
+        "reflectionImprove",
+        "reflectionDistracted",
+        "reflectionLearned",
+        "reflectionTomorrowPriority",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic subject with daily/weekly study hour targets.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "color": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "dailyTargetMinutes": { "type": "number" },
+        "weeklyTargetMinutes": { "type": "number" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "color",
+        "dailyTargetMinutes",
+        "weeklyTargetMinutes",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SyllabusTopic": {
+      "title": "SyllabusTopic",
+      "description": "Chapter and topic entry under a subject tracking completion, homework, exam prep, and revision.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "chapterName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "topicName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "needsRevision": { "type": "boolean" },
+        "isDifficult": { "type": "boolean" },
+        "homeworkDone": { "type": "boolean" },
+        "examPrepared": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "subjectId",
+        "chapterName",
+        "topicName",
+        "status",
+        "needsRevision",
+        "isDifficult",
+        "homeworkDone",
+        "examPrepared",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Recorded study block with subject, duration, topics covered, and learning notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "durationSeconds": { "type": "number" },
+        "topicsCovered": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "sessionType": { "type": "string", "enum": ["stopwatch", "pomodoro", "manual"] },
+        "startedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "dateKey",
+        "subjectId",
+        "subjectName",
+        "durationSeconds",
+        "topicsCovered",
+        "notes",
+        "sessionType",
+        "startedAt",
+        "createdAt"
+      ]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Daily commitment / task with priority, deadline, status, and unfinished reason.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "estimatedMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "completed", "partial", "not_completed"] },
+        "unfinishedReason": { "type": "string", "maxLength": 400 },
+        "subjectTag": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "dateKey",
+        "title",
+        "priority",
+        "deadline",
+        "estimatedMinutes",
+        "status",
+        "unfinishedReason",
+        "subjectTag",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MoodLog": {
+      "title": "MoodLog",
+      "description": "Timestamped mood entry supporting multiple check-ins per day.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "timeStr": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "mood": { "type": "string", "enum": ["Happy", "Motivated", "Calm", "Normal", "Tired", "Stressed", "Frustrated", "Sad"] },
+        "note": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateKey", "timeStr", "mood", "note", "createdAt"]
+    },
+    "ScheduleEvent": {
+      "title": "ScheduleEvent",
+      "description": "Calendar and weekly routine timetable entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["school", "coaching", "exam", "assignment", "revision", "personal"] },
+        "recurrence": { "type": "string", "enum": ["once", "weekly"] },
+        "dateKey": { "type": "string", "maxLength": 10 },
+        "dayOfWeek": { "type": "number" },
+        "startTime": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "endTime": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "recurrence",
+        "dateKey",
+        "dayOfWeek",
+        "startTime",
+        "endTime",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "Personal or academic goal with bounded milestone labels and completion flags.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "timeframe": { "type": "string", "enum": ["Daily", "Weekly", "Monthly", "Academic", "Personal", "Reading", "Skill"] },
+        "targetDate": { "type": "string", "maxLength": 10 },
+        "completed": { "type": "boolean" },
+        "milestoneLabels": { "type": "array" },
+        "milestoneDone": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "timeframe",
+        "targetDate",
+        "completed",
+        "milestoneLabels",
+        "milestoneDone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JournalNote": {
+      "title": "JournalNote",
+      "description": "Personal diary entry or study note.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "kind": { "type": "string", "enum": ["journal", "note"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "subjectTag": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateKey", "kind", "title", "content", "subjectTag", "createdAt", "updatedAt"]
+    },
+    "BookEntry": {
+      "title": "BookEntry",
+      "description": "Book reading progress tracker entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "totalPages": { "type": "number" },
+        "pagesRead": { "type": "number" },
+        "status": { "type": "string", "enum": ["reading", "completed", "paused"] },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "author",
+        "totalPages",
+        "pagesRead",
+        "status",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and settings document."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "User-defined habits."
+    },
+    "/users/{userId}/dailyRecords/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyRecord" },
+      "description": "Daily habit completion, sleep, activity, screen-time, and reflection record."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Academic subjects and time targets."
+    },
+    "/users/{userId}/syllabusTopics/{topicId}": {
+      "schema": { "$ref": "#/entities/SyllabusTopic" },
+      "description": "Chapters and topics under subjects."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Completed study sessions."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Daily commitments and tasks."
+    },
+    "/users/{userId}/moodLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MoodLog" },
+      "description": "Timestamped mood check-ins."
+    },
+    "/users/{userId}/scheduleEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/ScheduleEvent" },
+      "description": "Calendar events and recurring weekly routine items."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/Goal" },
+      "description": "Personal and academic goals with milestones."
+    },
+    "/users/{userId}/journalNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/JournalNote" },
+      "description": "Personal journal entries and study notes."
+    },
+    "/users/{userId}/books/{bookId}": {
+      "schema": { "$ref": "#/entities/BookEntry" },
+      "description": "Book reading tracker entries."
+    }
+  }
+}
